@@ -1,24 +1,26 @@
 Class {
-	#name : #WAPlotlyExamples,
-	#superclass : #WAComponent,
-	#category : #'Seaside-Plotly-Examples'
+	#name : 'WAPlotlyExamples',
+	#superclass : 'WAComponent',
+	#category : 'Seaside-Plotly-Examples',
+	#package : 'Seaside-Plotly-Examples'
 }
 
-{ #category : #'class initialization' }
+{ #category : 'class initialization' }
 WAPlotlyExamples class >> initialize [ 
 
-	super initialize.
-	WAAdmin register: self asApplicationAt: 'plotly'
+	| app |
+	app := WAAdmin register: self asApplicationAt: 'plotly'.
+	app addLibrary: JQDeploymentLibrary 
 ]
 
-{ #category : #'rendering-meta' }
+{ #category : 'rendering-meta' }
 WAPlotlyExamples >> examples [
 	^ OrderedCollection streamContents: [ :s | 
 		(Pragma allNamed: #example in: self class) do: [ :pragma | 
 			s nextPut: pragma method selector ] ]
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 WAPlotlyExamples >> randomColor [
 	^ Color 
 		h: 255 atRandom truncated 
@@ -26,7 +28,7 @@ WAPlotlyExamples >> randomColor [
 		v: 50
 ]
 
-{ #category : #rendering }
+{ #category : 'rendering' }
 WAPlotlyExamples >> renderContentOn: html [
 	self renderHeaderOn: html.
 	html div
@@ -34,7 +36,7 @@ WAPlotlyExamples >> renderContentOn: html [
 		with: [ self renderExamplesOn: html ]
 ]
 
-{ #category : #rendering }
+{ #category : 'rendering' }
 WAPlotlyExamples >> renderExample: selector on: html [
 	html div
 		class: 'row';
@@ -56,13 +58,13 @@ WAPlotlyExamples >> renderExample: selector on: html [
 						script: [ :script | self perform: selector with: script with: html lastId ]))
 ]
 
-{ #category : #'rendering-meta' }
+{ #category : 'rendering-meta' }
 WAPlotlyExamples >> renderExamplesOn: html [
 	self examples
 		do: [ :selector | self renderExample: selector on: html ]
 ]
 
-{ #category : #rendering }
+{ #category : 'rendering' }
 WAPlotlyExamples >> renderHeaderOn: html [
 	html div
 		class: 'jumbotron';
@@ -83,7 +85,7 @@ WAPlotlyExamples >> renderHeaderOn: html [
 							'https://raw.githubusercontent.com/cldougl/plot_images/add_r_img/plotly_2017.png' ] ]
 ]
 
-{ #category : #'rendering-meta' }
+{ #category : 'rendering-meta' }
 WAPlotlyExamples >> renderSourceOf: selector on: html [
 	| sourceCode |
 	sourceCode := self sourceCodeOf: selector.
@@ -102,7 +104,7 @@ WAPlotlyExamples >> renderSourceOf: selector on: html [
 						with: sourceCode ] ]
 ]
 
-{ #category : #'sample traces' }
+{ #category : 'sample traces' }
 WAPlotlyExamples >> sampleContourTrace [
 	| trace xValues yValues zValues |
 	trace := PlotlyTrace contour
@@ -137,7 +139,7 @@ WAPlotlyExamples >> sampleContourTrace [
 	^ trace
 ]
 
-{ #category : #'javascript-examples' }
+{ #category : 'javascript-examples' }
 WAPlotlyExamples >> scriptExampleBoxOn: script elementId: elementId [
 	<example>
 	
@@ -164,7 +166,7 @@ WAPlotlyExamples >> scriptExampleBoxOn: script elementId: elementId [
 	script << plotly
 ]
 
-{ #category : #'javascript-examples' }
+{ #category : 'javascript-examples' }
 WAPlotlyExamples >> scriptExampleBubbleOn: script elementId: elementId [
 	<example>
 	| plotly |
@@ -193,7 +195,7 @@ WAPlotlyExamples >> scriptExampleBubbleOn: script elementId: elementId [
 	script << plotly
 ]
 
-{ #category : #'javascript-examples' }
+{ #category : 'javascript-examples' }
 WAPlotlyExamples >> scriptExampleContourOn: script elementId: elementId [
 	<example>
 	| plotly |
@@ -210,7 +212,7 @@ WAPlotlyExamples >> scriptExampleContourOn: script elementId: elementId [
 	script << plotly
 ]
 
-{ #category : #'javascript-examples' }
+{ #category : 'javascript-examples' }
 WAPlotlyExamples >> scriptExampleDonutOn: script elementId: elementId [
 	<example>
 	| plotly |
@@ -230,7 +232,7 @@ WAPlotlyExamples >> scriptExampleDonutOn: script elementId: elementId [
 	script << plotly
 ]
 
-{ #category : #'javascript-examples' }
+{ #category : 'javascript-examples' }
 WAPlotlyExamples >> scriptExampleHistogramOn: script elementId: elementId [
 	<example>
 
@@ -257,7 +259,7 @@ WAPlotlyExamples >> scriptExampleHistogramOn: script elementId: elementId [
 	script << plotly
 ]
 
-{ #category : #'javascript-examples' }
+{ #category : 'javascript-examples' }
 WAPlotlyExamples >> scriptExamplePieInstantationOn: script elementId: elementId [
 	<example>
 	| plotly |
@@ -277,7 +279,7 @@ WAPlotlyExamples >> scriptExamplePieInstantationOn: script elementId: elementId 
 	script << plotly
 ]
 
-{ #category : #'javascript-examples' }
+{ #category : 'javascript-examples' }
 WAPlotlyExamples >> scriptExampleScatterOn: script elementId: elementId [
 	<example>
 	| plotly |
@@ -306,7 +308,7 @@ WAPlotlyExamples >> scriptExampleScatterOn: script elementId: elementId [
 	script << plotly
 ]
 
-{ #category : #private }
+{ #category : 'private' }
 WAPlotlyExamples >> sourceCodeOf: selector [
 	| sourceSelector |
 	sourceSelector := #(#sourceCode #sourceString)
@@ -316,7 +318,7 @@ WAPlotlyExamples >> sourceCodeOf: selector [
 		with: '  '
 ]
 
-{ #category : #rendering }
+{ #category : 'rendering' }
 WAPlotlyExamples >> updateRoot: anHtmlRoot [
 	super updateRoot: anHtmlRoot.
 	self updateRootStyling: anHtmlRoot.
@@ -325,7 +327,7 @@ WAPlotlyExamples >> updateRoot: anHtmlRoot [
 	anHtmlRoot title: 'Plotly.js for Seaside'
 ]
 
-{ #category : #rendering }
+{ #category : 'rendering' }
 WAPlotlyExamples >> updateRootStyling: anHtmlRoot [
 
 	anHtmlRoot meta 
