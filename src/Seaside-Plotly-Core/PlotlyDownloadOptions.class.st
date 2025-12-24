@@ -1,53 +1,55 @@
 Class {
-	#name : #PlotlyDownloadOptions,
-	#superclass : #PlotlyObject,
-	#category : #'Seaside-Plotly-Core-Objects'
+	#name : 'PlotlyDownloadOptions',
+	#superclass : 'PlotlyObject',
+	#category : 'Seaside-Plotly-Core-Objects',
+	#package : 'Seaside-Plotly-Core',
+	#tag : 'Objects'
 }
 
-{ #category : #format }
+{ #category : 'format' }
 PlotlyDownloadOptions >> bePNG [
 
 	self format: 'png'
 ]
 
-{ #category : #format }
+{ #category : 'format' }
 PlotlyDownloadOptions >> beSVG [
 
 	self format: 'svg'
 ]
 
-{ #category : #sizing }
+{ #category : 'sizing' }
 PlotlyDownloadOptions >> extent: aPoint [
 
 	self width: aPoint x.
 	self height: aPoint y
 ]
 
-{ #category : #files }
+{ #category : 'files' }
 PlotlyDownloadOptions >> filename [
 
 	self propertyAt: 'filename' put: 'plot'
 ]
 
-{ #category : #files }
+{ #category : 'files' }
 PlotlyDownloadOptions >> filename: aString [
 
 	self propertyAt: 'filename' put: aString
 ]
 
-{ #category : #format }
+{ #category : 'format' }
 PlotlyDownloadOptions >> format: aString [
 
 	self propertyAt: 'format' put: aString
 ]
 
-{ #category : #sizing }
+{ #category : 'sizing' }
 PlotlyDownloadOptions >> height: anInteger [
 
 	self propertyAt: 'height' put: anInteger
 ]
 
-{ #category : #'initialize-release' }
+{ #category : 'initialize-release' }
 PlotlyDownloadOptions >> initialize [
 
 	super initialize.
@@ -58,13 +60,13 @@ PlotlyDownloadOptions >> initialize [
 	self scale: 1
 ]
 
-{ #category : #sizing }
+{ #category : 'sizing' }
 PlotlyDownloadOptions >> scale: anInteger [
 
 	self propertyAt: 'scale' put: anInteger
 ]
 
-{ #category : #sizing }
+{ #category : 'sizing' }
 PlotlyDownloadOptions >> width: anInteger [
 
 	self propertyAt: 'width' put: anInteger

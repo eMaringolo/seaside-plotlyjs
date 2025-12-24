@@ -1,10 +1,12 @@
 Class {
-	#name : #PlotlyTrace,
-	#superclass : #PlotlyObject,
-	#category : #'Seaside-Plotly-Core-Traces'
+	#name : 'PlotlyTrace',
+	#superclass : 'PlotlyObject',
+	#category : 'Seaside-Plotly-Core-Traces',
+	#package : 'Seaside-Plotly-Core',
+	#tag : 'Traces'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 PlotlyTrace class >> bar [
 
 	^self new 
@@ -12,7 +14,7 @@ PlotlyTrace class >> bar [
 		yourself
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 PlotlyTrace class >> box [ 
 
 	^self new 
@@ -20,21 +22,21 @@ PlotlyTrace class >> box [
 		yourself
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 PlotlyTrace class >> bubble [
 	^ self new
 		type: 'bubble';
 		yourself
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 PlotlyTrace class >> contour [
 	^ self new
 		type: 'contour';
 		yourself
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 PlotlyTrace class >> histogram [ 
 
 	^self new 
@@ -42,7 +44,7 @@ PlotlyTrace class >> histogram [
 		yourself
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 PlotlyTrace class >> pie [
 
 	^self new 
@@ -50,7 +52,7 @@ PlotlyTrace class >> pie [
 		yourself
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 PlotlyTrace class >> scatter [ 
 
 	^self new 
@@ -58,80 +60,80 @@ PlotlyTrace class >> scatter [
 		yourself
 ]
 
-{ #category : #configuring }
+{ #category : 'configuring' }
 PlotlyTrace >> clipOnAxis: aBoolean [
 	"Determines whether or not markers and text nodes are clipped about the subplot axes. To show markers and text nodes above axis lines and tick labels, make sure to set `xaxis.layer` and `yaxis.layer` to 'below traces'."
 
 	self propertyAt: 'cliponaxis' put: aBoolean
 ]
 
-{ #category : #convenience }
+{ #category : 'convenience' }
 PlotlyTrace >> dontClipOnAxis [
 
 	self clipOnAxis: false
 ]
 
-{ #category : #convenience }
+{ #category : 'convenience' }
 PlotlyTrace >> lineAndMarkersMode [
 
 	self mode: 'lines+markers'
 ]
 
-{ #category : #convenience }
+{ #category : 'convenience' }
 PlotlyTrace >> lineOnlyMode [
 
 	self mode: 'line'
 ]
 
-{ #category : #configuring }
+{ #category : 'configuring' }
 PlotlyTrace >> marker [
 
 	^self propertyAt: 'marker' ifAbsentPut: [ PlotlyMarker new ]
 ]
 
-{ #category : #configuring }
+{ #category : 'configuring' }
 PlotlyTrace >> marker: aPlotlyMarker [
 
 	self propertyAt: 'marker' put: aPlotlyMarker
 ]
 
-{ #category : #convenience }
+{ #category : 'convenience' }
 PlotlyTrace >> markersOnlyMode [
 
 	self mode: 'markers'
 ]
 
-{ #category : #configuring }
+{ #category : 'configuring' }
 PlotlyTrace >> mode: aString [
 
 	self propertyAt: 'mode' put: aString
 ]
 
-{ #category : #configuring }
+{ #category : 'configuring' }
 PlotlyTrace >> showlegend: aBoolean [
 
 	self propertyAt: 'showlegend' put: aBoolean
 ]
 
-{ #category : #configuring }
+{ #category : 'configuring' }
 PlotlyTrace >> type: aString [
 
 	self propertyAt: 'type' put: aString
 ]
 
-{ #category : #data }
+{ #category : 'data' }
 PlotlyTrace >> x: aCollection [
 
 	self propertyAt: 'x' put: aCollection
 ]
 
-{ #category : #data }
+{ #category : 'data' }
 PlotlyTrace >> y: aCollection [
 
 	self propertyAt: 'y' put: aCollection
 ]
 
-{ #category : #data }
+{ #category : 'data' }
 PlotlyTrace >> z: aCollection [
 
 	self propertyAt: 'z' put: aCollection

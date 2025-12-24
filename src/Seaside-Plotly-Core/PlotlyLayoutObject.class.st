@@ -1,16 +1,18 @@
 Class {
-	#name : #PlotlyLayoutObject,
-	#superclass : #PlotlyObject,
-	#category : #'Seaside-Plotly-Core-Objects'
+	#name : 'PlotlyLayoutObject',
+	#superclass : 'PlotlyObject',
+	#category : 'Seaside-Plotly-Core-Objects',
+	#package : 'Seaside-Plotly-Core',
+	#tag : 'Objects'
 }
 
-{ #category : #axes }
+{ #category : 'axes' }
 PlotlyLayoutObject >> axisAt: axisLetter [
 
 	^self axisAt: axisLetter index: 1
 ]
 
-{ #category : #axes }
+{ #category : 'axes' }
 PlotlyLayoutObject >> axisAt: axisLetter index: anInteger [
 
 	| axisIdentifier axis |
@@ -19,7 +21,7 @@ PlotlyLayoutObject >> axisAt: axisLetter index: anInteger [
 	^axis
 ]
 
-{ #category : #axes }
+{ #category : 'axes' }
 PlotlyLayoutObject >> axisAt: axisLetter index: anInteger put: aPlotlyAxis [
 
 	| axisIdentifier |
@@ -27,13 +29,13 @@ PlotlyLayoutObject >> axisAt: axisLetter index: anInteger put: aPlotlyAxis [
 	^self propertyAt: axisIdentifier put: aPlotlyAxis
 ]
 
-{ #category : #axes }
+{ #category : 'axes' }
 PlotlyLayoutObject >> axisAt: axisLetter put: aPlotlyAxis [
 
 	self axisAt: axisLetter index: 0 put: aPlotlyAxis
 ]
 
-{ #category : #axes }
+{ #category : 'axes' }
 PlotlyLayoutObject >> axisIdentifier: axisLetter index: anInteger [
 	"Return an axis identifier using sequential indices for each axis, e.g.
 		anInteger = 1 -> xaxis
@@ -43,7 +45,7 @@ PlotlyLayoutObject >> axisIdentifier: axisLetter index: anInteger [
 		, (anInteger = 1 ifTrue: [''] ifFalse: [anInteger printString])
 ]
 
-{ #category : #axes }
+{ #category : 'axes' }
 PlotlyLayoutObject >> sceneIdentifier: anInteger [
 	"Return an scene identifier using sequential indices for each scene,
 	e.g.
@@ -55,13 +57,13 @@ PlotlyLayoutObject >> sceneIdentifier: anInteger [
 		ifFalse: ['scene' , anInteger printString]
 ]
 
-{ #category : #axes }
+{ #category : 'axes' }
 PlotlyLayoutObject >> xAxis [
 
 	^self axisAt: 'x'
 ]
 
-{ #category : #axes }
+{ #category : 'axes' }
 PlotlyLayoutObject >> yAxis [
 
 	^self axisAt: 'y'
