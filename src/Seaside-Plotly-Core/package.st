@@ -1,1 +1,1 @@
-Package { #name : #'Seaside-Plotly-Core' }
+Package { #name : 'Seaside-Plotly-Core' }

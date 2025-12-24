@@ -1,10 +1,12 @@
 Class {
-	#name : #PlotlyLayout,
-	#superclass : #PlotlyLayoutObject,
-	#category : #'Seaside-Plotly-Core-Objects'
+	#name : 'PlotlyLayout',
+	#superclass : 'PlotlyLayoutObject',
+	#category : 'Seaside-Plotly-Core-Objects',
+	#package : 'Seaside-Plotly-Core',
+	#tag : 'Objects'
 }
 
-{ #category : #sizing }
+{ #category : 'sizing' }
 PlotlyLayout >> fitWidth: widthPx height: heightPx [
 	self
 		width:
@@ -21,19 +23,19 @@ PlotlyLayout >> fitWidth: widthPx height: heightPx [
 						with: heightPx))
 ]
 
-{ #category : #axes }
+{ #category : 'axes' }
 PlotlyLayout >> legend [
 
 	^self propertyAt: 'legend' ifAbsentPut: [PlotlyLegend new]
 ]
 
-{ #category : #axes }
+{ #category : 'axes' }
 PlotlyLayout >> margin [
 
 	^self propertyAt: 'margin' ifAbsentPut: [PlotlyMargin new]
 ]
 
-{ #category : #sizing }
+{ #category : 'sizing' }
 PlotlyLayout >> maxWidth: widthPx height: heightPx [
 	self
 		width:
@@ -42,14 +44,14 @@ PlotlyLayout >> maxWidth: widthPx height: heightPx [
 		height: heightPx
 ]
 
-{ #category : #axes }
+{ #category : 'axes' }
 PlotlyLayout >> sceneAt: index [
 
 	^self propertyAt: (self sceneIdentifier: index)
 		ifAbsentPut: [PlotlyScene new]
 ]
 
-{ #category : #sizing }
+{ #category : 'sizing' }
 PlotlyLayout >> width: anInteger height: anInteger2 [
 	self width: anInteger.
 	self height: anInteger2

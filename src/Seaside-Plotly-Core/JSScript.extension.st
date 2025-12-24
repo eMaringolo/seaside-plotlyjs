@@ -1,13 +1,13 @@
-Extension { #name : #JSScript }
+Extension { #name : 'JSScript' }
 
-{ #category : #'*Seaside-Plotly-Core' }
+{ #category : '*Seaside-Plotly-Core' }
 JSScript >> plotly [
 	^ (PlotlyBuilder context: self renderContext)
 		rendererClass: self rendererClass;
 		yourself
 ]
 
-{ #category : #'*Seaside-Plotly-Core' }
+{ #category : '*Seaside-Plotly-Core' }
 JSScript >> plotly: containerId [
 
 	^(self plotly)

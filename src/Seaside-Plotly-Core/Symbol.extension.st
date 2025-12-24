@@ -1,6 +1,6 @@
-Extension { #name : #Symbol }
+Extension { #name : 'Symbol' }
 
-{ #category : #'*Seaside-Plotly-Core' }
+{ #category : '*Seaside-Plotly-Core' }
 Symbol >> asGetter [
 	self isKeyword
 		ifFalse: [ self error: 'Only keywords can be turn into getters.' ].
